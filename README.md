@@ -1,9 +1,10 @@
-# Your Project's Title...
-Your project's description...
+# AEM Forms EDS Site and Workspace Integrations Console
+
+Adaptive Forms on Edge Delivery Services, with a fullscreen Experience Workspace app foundation.
 
 ## Environments
-- Preview: https://main--aem-boilerplate-forms--adobe-rnd.aem.page/
-- Live: https://main--aem-boilerplate-forms--adobe-rnd.aem.live/
+- Preview: https://main--shraedsrepo--shraddhasingh683.aem.page/
+- Live: https://main--shraedsrepo--shraddhasingh683.aem.live/
 
 ## Documentation
 Before using the aem-boilerplate, we recommand you to go through the documentation on [www.aem.live](https://www.aem.live/docs/) and [experienceleague.adobe.com](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/wysiwyg-authoring/authoring), more specifically:
@@ -40,6 +41,108 @@ npm run lint
 1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
 1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
 1. Open the `{repo}` directory in your favorite IDE and start coding :)
+
+## Experience Workspace fullscreen app
+
+The Forms Integrations Console targets organization `shraddhasingh683` and site
+`shraedsrepo`, matching this repository. Confirm that this is your Workspace
+organization/site mapping and that your account has access before registration.
+GitHub repository permissions do not establish Workspace configuration access.
+
+The app is a read-only foundation with Overview, Integrations, Admin, and
+Developer views. It displays allowlisted SDK context and setup guidance. It does
+not manage cloud configurations, list protected integrations, test connections,
+store secrets, or submit forms. Admin and Developer are workflow views, not
+access-control roles. Static app assets are not restricted to those roles.
+
+### Prerequisites and local launch
+
+- The existing repository and AEM CLI; no frontend framework or app build is needed.
+- A Workspace account with access to the intended organization/site.
+- An available local port `3000` for Workspace's documented `ref=local` behavior.
+
+From the repository directory:
+
+```sh
+aem up --no-open --no-stop-other
+```
+
+Then open:
+
+<https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations?ref=local>
+
+Workspace loads the app from
+`http://localhost:3000/tools/integrations.html`. Opening that HTML directly is
+useful for layout inspection, but cannot provide a Workspace handshake. The app
+reports unavailable or timed-out connections rather than leaving a loading state.
+
+If port `3000` is occupied, do not stop an unrelated process. Coordinate its use
+before testing through Workspace.
+
+### Hosting and registration
+
+The app consists of:
+
+- `tools/integrations.html`
+- `tools/integrations/integrations.js`
+- `tools/integrations/integrations.css`
+
+The existing AEM-backed `fstab.yaml` does not need to be changed to host these
+static code files. Workspace access and any future AEM API access are separate
+requirements.
+
+Once the code has been separately approved and made available on a hosted
+reference, an authorized administrator can register it manually:
+
+1. Open <https://da.live/config#/shraddhasingh683/shraedsrepo/>.
+2. Add the following row to the `apps` tab and save it.
+3. Open <https://da.live/apps#/shraddhasingh683/shraedsrepo> to find the app card.
+
+| Column | Value |
+| --- | --- |
+| `title` | Forms Integrations Console |
+| `description` | Integration tools for administrators and developers |
+| `path` | `https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations` |
+
+Use the documented `ref` column or an app URL's `?ref=<branch-name>` when testing
+hosted branch code. Without a reference override, the app must be available on
+the default hosted reference. Local files alone do not make a hosted app available.
+
+The default app URL is:
+
+<https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations>
+
+Register fullscreen apps in `apps`, not the editor plugin `library` tab.
+This console never updates either configuration itself.
+
+### Security and integration boundary
+
+The official SDK is loaded from `https://da.live/nx/utils/sdk.js`. Only
+organization, repository/site, path, and reference strings are displayed when
+supplied. Tokens and arbitrary SDK payloads are not rendered, logged, or persisted
+by the console.
+
+Before adding privileged features, establish supported backend APIs, authoritative
+user authorization, organization/environment isolation, server-side secret
+references, and explicit approval/audit for writes. A successful Workspace
+handshake is not proof of AEM access, administrator status, or connector access.
+
+### Focused checks
+
+With the existing development dependencies installed:
+
+```sh
+./node_modules/.bin/mocha --no-config --no-package \
+  --require ./test/unit/setup-env.js test/unit/integrations-app.test.js
+./node_modules/.bin/eslint tools/integrations/integrations.js test/unit/integrations-app.test.js
+./node_modules/.bin/stylelint tools/integrations/integrations.css
+```
+
+The unit tests mock the host SDK and use the actual app HTML. A signed-in
+Workspace launch is still needed to verify the real host handshake and site access.
+
+See the official [apps and plugins documentation](https://www.aem.live/docs/ew/developing/apps-plugins)
+for the SDK, hosting, local testing, and registration contract.
 
 ## Custom Form Components
 
