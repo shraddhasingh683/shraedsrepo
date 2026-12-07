@@ -55,27 +55,60 @@ describe('Forms Integrations Console', () => {
     assert.strictEqual(root.querySelector('[data-context="ref"]').textContent, 'Not provided');
   });
 
-  it('keeps all workflow views usable while the Workspace handshake is pending', async () => {
+  it('starts on the integration cards and opens and closes the AEP editor', async () => {
+    const ready = initializeApp({
+      root,
+      loadSdk: async () => ({ context: { org: 'example', repo: 'forms' } }),
+    });
+    const catalog = root.querySelector('[data-view-panel="integrations"]');
+    const editor = root.querySelector('[data-view-panel="aep"]');
+
+    assert.strictEqual(catalog.hidden, false);
+    assert.strictEqual(editor.hidden, true);
+    root.querySelector('[data-view-target="aep"]').click();
+    assert.strictEqual(catalog.hidden, true);
+    assert.strictEqual(editor.hidden, false);
+    assert.strictEqual(document.activeElement, editor.querySelector('h1'));
+
+    root.querySelector('[data-view-target="integrations"]').click();
+    assert.strictEqual(catalog.hidden, false);
+    assert.strictEqual(editor.hidden, true);
+    assert.strictEqual(document.activeElement, catalog.querySelector('h1'));
+    await ready;
+  });
+
+  it('prevents submission of unsaved configuration values while the host handshake is pending', async () => {
     const ready = initializeApp({
       root,
       loadSdk: () => new Promise(() => {}),
       timeoutMs: 5,
     });
+    root.querySelector('[data-view-target="aep"]').click();
+    const form = root.querySelector('[data-configuration-form]');
+    const title = form.querySelector('[name="title"]');
+    title.value = 'Unsaved demonstration configuration';
+    const submission = new window.Event('submit', { bubbles: true, cancelable: true });
 
-    assert.strictEqual(root.querySelector('[data-view-panel="overview"]').hidden, false);
-    ['integrations', 'admin', 'developer', 'overview'].forEach((view) => {
-      const button = root.querySelector(`[data-view-target="${view}"]`);
-      button.click();
-
-      assert.strictEqual(button.getAttribute('aria-current'), 'page');
-      const visible = [...root.querySelectorAll('[data-view-panel]')].filter((panel) => !panel.hidden);
-      assert.strictEqual(visible.length, 1);
-      assert.strictEqual(visible[0].dataset.viewPanel, view);
-      assert.strictEqual(document.activeElement, visible[0].querySelector('h2'));
-    });
-
+    assert.strictEqual(form.dispatchEvent(submission), false);
+    assert.strictEqual(submission.defaultPrevented, true);
     await ready;
     assert.strictEqual(root.querySelector('[data-connection-status]').textContent, 'Workspace unavailable');
+  });
+
+  it('keeps credential entry and backend actions disabled even after receiving Workspace context', async () => {
+    await initializeApp({
+      root,
+      loadSdk: async () => ({ context: { org: 'example', repo: 'forms' } }),
+    });
+
+    assert.strictEqual(root.querySelector('[data-connect]').disabled, true);
+    assert.strictEqual(root.querySelector('[data-save]').disabled, true);
+    assert.strictEqual(root.querySelector('[name="clientSecret"]').disabled, true);
+    assert.strictEqual(root.querySelector('[name="clientSecret"]').value, '');
+    assert.strictEqual(root.querySelector('[data-backend-status]').textContent, 'Not connected');
+    root.querySelectorAll('[data-integration-unavailable]').forEach((button) => {
+      assert.strictEqual(button.disabled, true);
+    });
   });
 
   it('shows SDK failures without displaying private exception details or claiming backend access', async () => {

@@ -49,11 +49,20 @@ The Forms Integrations Console targets organization `shraddhasingh683` and site
 organization/site mapping and that your account has access before registration.
 GitHub repository permissions do not establish Workspace configuration access.
 
-The app is a read-only foundation with Overview, Integrations, Admin, and
-Developer views. It displays allowlisted SDK context and setup guidance. It does
-not manage cloud configurations, list protected integrations, test connections,
-store secrets, or submit forms. Admin and Developer are workflow views, not
-access-control roles. Static app assets are not restricted to those roles.
+The app opens on an Integrations landing page with Google Sheets, Adobe
+Experience Platform (AEP), and Marketo cards. **Connect to AEP** opens a static
+cloud-configuration creation screen; **Cancel** returns to the cards. Google
+Sheets and Marketo are marked Coming soon and cannot be connected.
+
+The AEP screen includes Title, authentication status, Client ID, Client Secret,
+OAuth URL, Base URL, IMS Organization ID, and Sandbox Name. Client Secret entry,
+Connect, and Save & Close remain disabled. Editable sample values are held only
+in the current page; they are not saved or sent to a backend. Do not enter real
+credentials. This preview does not discover configurations or integrations,
+perform OAuth, submit forms, or enforce administrator/developer roles.
+
+Workspace SDK context is available in a details section. Receiving that context
+does not establish an AEP connection or verify application permissions.
 
 ### Prerequisites and local launch
 
@@ -79,7 +88,7 @@ reports unavailable or timed-out connections rather than leaving a loading state
 If port `3000` is occupied, do not stop an unrelated process. Coordinate its use
 before testing through Workspace.
 
-### Hosting and registration
+### Hosting and catalog placement
 
 The app consists of:
 
@@ -91,29 +100,64 @@ The existing AEM-backed `fstab.yaml` does not need to be changed to host these
 static code files. Workspace access and any future AEM API access are separate
 requirements.
 
-Once the code has been separately approved and made available on a hosted
-reference, an authorized administrator can register it manually:
+The hosted feature-branch app is:
 
-1. Open <https://da.live/config#/shraddhasingh683/shraedsrepo/>.
-2. Add the following row to the `apps` tab and save it.
-3. Open <https://da.live/apps#/shraddhasingh683/shraedsrepo> to find the app card.
+<https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations?ref=feat-ew-integrations-app>
+
+Its EDS origin is
+`https://feat-ew-integrations-app--shraedsrepo--shraddhasingh683.aem.page`.
+The Git branch is `feat/ew-integrations-app`; the hosted URL uses its normalized
+reference, `feat-ew-integrations-app`. New local changes are not hosted until
+they have been separately approved, committed, and pushed.
+
+#### Global For Admins & Devs card
+
+The standard sections at <https://da.live/apps> are platform-owned content.
+An authorized EW catalog maintainer must edit the Apps page in the
+`adobe/da-live` content space, add a card under **For Admins & Devs**, and preview
+and publish it through the platform's release process.
+
+Suggested preview entry:
+
+| Property | Value |
+| --- | --- |
+| Title | Integrations |
+| Description | Preview Adobe Experience Platform cloud configuration creation. |
+| Link | `https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations?ref=feat-ew-integrations-app` |
+
+The [EW website repository's mountpoint](https://github.com/adobe/da-live/blob/main/fstab.yaml)
+identifies that content source as `https://content.da.live/adobe/da-live/`.
+No change to the shared `adobe/da-nx` card renderer is needed for another
+standard card. This app's repository cannot self-register an entry in the global
+catalog. Its deployment and its placement in that catalog are separate actions.
+The category name does not enforce access permissions.
+
+#### Optional site-specific Your Apps card
+
+This is different from placement in the global **For Admins & Devs** section.
+An authorized site administrator can add this preview row to the `apps` tab at
+<https://da.live/config#/shraddhasingh683/shraedsrepo/>:
 
 | Column | Value |
 | --- | --- |
-| `title` | Forms Integrations Console |
-| `description` | Integration tools for administrators and developers |
-| `path` | `https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations` |
+| `title` | Integrations |
+| `description` | Preview Adobe Experience Platform cloud configuration creation. |
+| `path` | `https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations?ref=feat-ew-integrations-app` |
+| `ref` | `feat-ew-integrations-app` |
 
-Use the documented `ref` column or an app URL's `?ref=<branch-name>` when testing
-hosted branch code. Without a reference override, the app must be available on
-the default hosted reference. Local files alone do not make a hosted app available.
+Then open:
 
-The default app URL is:
+<https://da.live/apps?ref=feat-ew-integrations-app#/shraddhasingh683/shraedsrepo>
 
-<https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations>
+The row's `ref` filters card visibility: a non-main card requires the matching
+`ref` on the Apps listing. The `path` must independently select the intended
+hosted code reference. Without an organization/site hash, the current Apps
+implementation does not load site-specific cards.
 
-Register fullscreen apps in `apps`, not the editor plugin `library` tab.
-This console never updates either configuration itself.
+After separately approving and merging the app into `main`, the launch path can
+omit its query parameter and the row's `ref` can be `main` or empty. Register
+fullscreen site apps in `apps`, not the editor plugin `library` tab.
+This preview does not update either configuration or the platform catalog.
 
 ### Security and integration boundary
 
@@ -134,7 +178,7 @@ With the existing development dependencies installed:
 ```sh
 ./node_modules/.bin/mocha --no-config --no-package \
   --require ./test/unit/setup-env.js test/unit/integrations-app.test.js
-./node_modules/.bin/eslint tools/integrations/integrations.js test/unit/integrations-app.test.js
+./node_modules/.bin/eslint --no-ignore tools/integrations/integrations.js test/unit/integrations-app.test.js
 ./node_modules/.bin/stylelint tools/integrations/integrations.css
 ```
 

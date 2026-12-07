@@ -8,32 +8,6 @@ async function loadWorkspaceSdk() {
   return sdk;
 }
 
-function initializeNavigation(root) {
-  const buttons = [...root.querySelectorAll('[data-view-target]')];
-  const panels = [...root.querySelectorAll('[data-view-panel]')];
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const selected = panels.find(
-        (panel) => panel.dataset.viewPanel === button.dataset.viewTarget,
-      );
-      if (!selected) {
-        throw new Error('Console navigation target is missing.');
-      }
-
-      panels.forEach((panel) => { panel.hidden = panel !== selected; });
-      buttons.forEach((item) => {
-        if (item === button) {
-          item.setAttribute('aria-current', 'page');
-        } else {
-          item.removeAttribute('aria-current');
-        }
-      });
-      selected.querySelector('h2').focus();
-    });
-  });
-}
-
 export default async function initializeApp({
   root, loadSdk = loadWorkspaceSdk, timeoutMs = 10000,
 }) {
@@ -41,7 +15,20 @@ export default async function initializeApp({
     throw new Error('The integrations app root is missing.');
   }
 
-  initializeNavigation(root);
+  const views = [...root.querySelectorAll('[data-view-panel]')];
+  root.querySelectorAll('[data-view-target]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = views.find((view) => view.dataset.viewPanel === button.dataset.viewTarget);
+      if (!selected) {
+        throw new Error('The integration view is missing.');
+      }
+      views.forEach((view) => { view.hidden = view !== selected; });
+      selected.querySelector('h1').focus();
+    });
+  });
+  root.querySelector('[data-configuration-form]').addEventListener('submit', (event) => {
+    event.preventDefault();
+  });
   const status = root.querySelector('[data-connection-status]');
   const message = root.querySelector('[data-connection-message]');
   let timer;

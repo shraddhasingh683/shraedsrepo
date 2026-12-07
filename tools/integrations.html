@@ -4,145 +4,133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>Forms Integrations Console</title>
+    <title>Forms Integrations</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/tools/integrations/integrations.css">
     <script type="module" src="https://da.live/nx/utils/sdk.js" async></script>
     <script type="module" src="/tools/integrations/integrations.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#workspace">Skip to workspace</a>
+    <a class="skip-link" href="#workspace">Skip to integrations</a>
     <div class="integrations-app" data-integrations-app>
-      <header class="app-header">
-        <div>
-          <p class="eyebrow">Experience Workspace / Forms</p>
-          <h1>Forms Integrations Console</h1>
-          <p class="deployment-target">Deployment target: shraddhasingh683 / shraedsrepo</p>
-        </div>
-        <span class="badge">Read-only foundation</span>
-      </header>
-
-      <div class="app-layout">
-        <aside class="app-sidebar">
-          <nav aria-label="Console sections">
-            <button type="button" data-view-target="overview" aria-controls="overview" aria-current="page">Overview</button>
-            <button type="button" data-view-target="integrations" aria-controls="integrations">Integrations</button>
-            <button type="button" data-view-target="admin" aria-controls="admin">Admin</button>
-            <button type="button" data-view-target="developer" aria-controls="developer">Developer</button>
-          </nav>
-          <p class="sidebar-note">Admin and Developer are workflow views, not authorization roles.</p>
-          <a href="https://www.aem.live/docs/ew/developing/apps-plugins" target="_blank" rel="noopener noreferrer">Workspace app documentation</a>
-        </aside>
-
-        <main id="workspace" tabindex="-1">
-          <section class="connection-banner" aria-label="Workspace connection" role="status" aria-live="polite">
-            <strong data-connection-status>Connecting to Workspace</strong>
-            <p data-connection-message>Waiting for the Experience Workspace host. No integration backend is connected.</p>
-          </section>
-
-          <noscript>
-            <p class="notice">JavaScript is required for Workspace connection and console navigation.</p>
-          </noscript>
-
-          <section id="overview" data-view-panel="overview" aria-labelledby="overview-heading">
-            <h2 id="overview-heading" tabindex="-1">Overview</h2>
-            <p class="lede">One place to start organizing Forms integrations for your site.</p>
-            <div class="card-grid">
-              <article class="card">
-                <h3>Workspace context</h3>
-                <p>These values come from the Workspace SDK, not the deployment target above.</p>
-                <dl class="context-list">
-                  <div><dt>Organization</dt><dd data-context="org">Not provided</dd></div>
-                  <div><dt>Site / repository</dt><dd data-context="repo">Not provided</dd></div>
-                  <div><dt>Document path</dt><dd data-context="path">Not provided</dd></div>
-                  <div><dt>Code reference</dt><dd data-context="ref">Not provided</dd></div>
-                </dl>
+      <main id="workspace" tabindex="-1">
+        <section class="catalog-view" data-view-panel="integrations" aria-labelledby="integrations-heading">
+          <header class="app-header">
+            <h1 id="integrations-heading" tabindex="-1">Integrations</h1>
+          </header>
+          <div class="integration-catalog">
+            <p class="catalog-intro">Connect your forms to data sources and submission destinations.</p>
+            <p class="catalog-notice">Static preview: explore the AEP configuration screen. No accounts are connected and no configurations are saved.</p>
+            <div class="integration-cards">
+              <article class="integration-card">
+                <span class="provider-icon sheets-icon" aria-hidden="true">GS</span>
+                <h2>Google Sheets</h2>
+                <p>Configure a spreadsheet destination for form submissions.</p>
+                <span class="availability-label">Coming soon</span>
+                <button class="provider-button" type="button" data-integration-unavailable disabled>Connect to Google Sheets</button>
               </article>
-              <article class="card">
-                <h3>Integration backend</h3>
-                <p class="backend-status" data-backend-status>Not connected</p>
-                <p>This version does not read AEM cloud configurations, list protected integrations, or submit form data.</p>
-                <p>A Workspace connection does not establish AEM access or administrator privileges.</p>
+              <article class="integration-card">
+                <span class="provider-icon aep-icon" aria-hidden="true">AEP</span>
+                <h2>Adobe Experience Platform</h2>
+                <p>Explore the OAuth configuration for an AEP connection.</p>
+                <span class="availability-label preview-label">Configuration preview</span>
+                <button class="provider-button" type="button" data-view-target="aep" aria-controls="aep-view">Connect to AEP</button>
+              </article>
+              <article class="integration-card">
+                <span class="provider-icon marketo-icon" aria-hidden="true">M</span>
+                <h2>Marketo</h2>
+                <p>Configure a Marketo connection for form integration.</p>
+                <span class="availability-label">Coming soon</span>
+                <button class="provider-button" type="button" data-integration-unavailable disabled>Connect to Marketo</button>
               </article>
             </div>
-            <article class="card">
-              <h3>What you can do now</h3>
-              <p>Check Workspace context, review integration prerequisites, and prepare the site app registration.</p>
-              <p>Integration creation, connection testing, credential management, publishing, and submissions are not implemented.</p>
-            </article>
-          </section>
+          </div>
+        </section>
 
-          <section id="integrations" data-view-panel="integrations" aria-labelledby="integrations-heading" hidden>
-            <h2 id="integrations-heading" tabindex="-1">Integrations</h2>
-            <p class="lede">Prepare data sources for authoring, prefill, and submission.</p>
-            <article class="card empty-state">
-              <h3>Integration inventory unavailable</h3>
-              <p>No backend is connected. This is not a statement that your site has no existing integrations.</p>
-              <p>To enable management, first agree supported APIs, user authorization, tenant scope, and server-side secret storage.</p>
-            </article>
-            <div class="card-grid">
-              <article class="card">
-                <h3>Read and prefill</h3>
-                <p>Future work: authorized data-source discovery, operation selection, field mapping, and safe connection tests.</p>
-              </article>
-              <article class="card">
-                <h3>Submit and deliver</h3>
-                <p>Future work: destination selection, field mapping, explicit approval, and delivery status with recovery.</p>
-              </article>
+        <section id="aep-view" data-view-panel="aep" aria-labelledby="aep-heading" hidden>
+          <header class="app-header">
+            <h1 id="aep-heading" tabindex="-1">Create Adobe Experience Platform Configuration</h1>
+            <div class="header-actions">
+              <button class="cancel-button" type="button" data-view-target="integrations">Cancel</button>
+              <button class="save-button" type="submit" form="aep-configuration" data-save aria-describedby="preview-notice" disabled>Save &amp; Close</button>
             </div>
-          </section>
+          </header>
 
-          <section id="admin" data-view-panel="admin" aria-labelledby="admin-heading" hidden>
-            <h2 id="admin-heading" tabindex="-1">Admin</h2>
-            <p class="lede">Site registration and governance prerequisites.</p>
-            <article class="card">
-              <h3>Register this fullscreen app</h3>
-              <p>After the code is available on a hosted reference, an authorized site administrator can add this entry to the site configuration's <code>apps</code> tab.</p>
-              <dl class="context-list">
-                <div><dt>Title</dt><dd>Forms Integrations Console</dd></div>
-                <div><dt>Description</dt><dd>Integration tools for administrators and developers</dd></div>
-                <div><dt>Path</dt><dd><code>https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations</code></dd></div>
-              </dl>
-              <div class="link-row">
-                <a href="https://da.live/config#/shraddhasingh683/shraedsrepo/" target="_blank" rel="noopener noreferrer">Open site configuration</a>
-                <a href="https://da.live/apps#/shraddhasingh683/shraedsrepo" target="_blank" rel="noopener noreferrer">Open site apps</a>
+          <div class="configuration-fields">
+            <p id="preview-notice" class="preview-notice">Static preview. Values are not saved. Connect, Save, and secret entry are unavailable. Do not enter real credentials.</p>
+            <form id="aep-configuration" data-configuration-form autocomplete="off" aria-label="Adobe Experience Platform configuration" aria-describedby="preview-notice">
+              <div class="field">
+                <label for="configuration-title">Title <span aria-hidden="true">*</span></label>
+                <input id="configuration-title" name="title" type="text" value="AEPconfig" required>
               </div>
-              <p class="muted">Opening a link does not register the app. No configuration is changed by this console.</p>
-            </article>
-            <article class="card">
-              <h3>Before enabling privileged operations</h3>
-              <ul>
-                <li>Confirm the Workspace organization/site and the AEM program/environment mapping.</li>
-                <li>Define authoritative groups and enforce permissions in each protected API.</li>
-                <li>Store credentials on the server and expose only scoped secret references.</li>
-                <li>Separate author/publish and development/production configurations.</li>
-                <li>Require approval and an audit trail for configuration changes.</li>
-              </ul>
-              <p class="notice">Static app assets and navigation labels do not restrict access to administrators or developers.</p>
-            </article>
-          </section>
 
-          <section id="developer" data-view-panel="developer" aria-labelledby="developer-heading" hidden>
-            <h2 id="developer-heading" tabindex="-1">Developer</h2>
-            <p class="lede">Native browser modules, hosted by the existing EDS site.</p>
-            <article class="card">
-              <h3>Launch locally inside Workspace</h3>
-              <p>From the repository, start the AEM CLI with <code>aem up --no-open --no-stop-other</code>, then open the local Workspace app URL.</p>
-              <p><a href="https://da.live/app/shraddhasingh683/shraedsrepo/tools/integrations?ref=local" target="_blank" rel="noopener noreferrer">Launch local Workspace app</a></p>
-              <p>Workspace will load this app from <code>http://localhost:3000/tools/integrations.html</code>. Sign in to Workspace with the appropriate site access.</p>
-              <p>Opening the HTML directly lets you inspect the layout but does not provide Workspace context.</p>
-            </article>
-            <article class="card">
-              <h3>Implementation boundary</h3>
-              <p>The console uses <code>https://da.live/nx/utils/sdk.js</code> for host context. It displays only organization, site, path, and reference when supplied.</p>
-              <p>It does not display or persist SDK tokens, request connector secrets, call protected AEM APIs, or modify authored forms.</p>
-              <p>The existing <code>fstab.yaml</code> and Forms runtime remain unchanged.</p>
-              <a href="https://github.com/shraddhasingh683/shraedsrepo" target="_blank" rel="noopener noreferrer">Open source repository</a>
-            </article>
-          </section>
-        </main>
-      </div>
-      <footer class="app-footer">Read-only UI foundation. No customer data or credentials should be entered here.</footer>
+              <section class="authentication-settings" aria-labelledby="authentication-heading">
+                <div class="authentication-header">
+                  <h2 id="authentication-heading">Authentication Settings</h2>
+                  <span class="authentication-status"><span class="status-dot" aria-hidden="true"></span><em data-backend-status>Not connected</em></span>
+                  <button class="connect-button" type="button" data-connect aria-describedby="preview-notice" disabled>Connect</button>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">
+                    <label for="client-id">Client ID <span aria-hidden="true">*</span></label>
+                    <span class="info-icon" role="img" aria-label="Client ID from Adobe Developer Console" title="Client ID from Adobe Developer Console">i</span>
+                  </div>
+                  <input id="client-id" name="clientId" type="text" placeholder="Your Adobe Developer Console client ID" required>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">
+                    <label for="client-secret">Client Secret</label>
+                    <span class="info-icon" role="img" aria-label="Secret entry requires an approved backend" title="Secret entry requires an approved backend">i</span>
+                  </div>
+                  <input id="client-secret" name="clientSecret" type="password" placeholder="Not configured" aria-describedby="secret-help" disabled>
+                  <p id="secret-help" class="field-help">Secret entry is disabled in this preview. Credentials must be managed through an approved backend.</p>
+                </div>
+
+                <div class="field">
+                  <label for="oauth-url">OAuth URL <span aria-hidden="true">*</span></label>
+                  <input id="oauth-url" name="oauthUrl" type="url" value="https://ims-na1.adobelogin.com/ims/token/v3" required>
+                </div>
+
+                <div class="field">
+                  <label for="base-url">Base URL <span aria-hidden="true">*</span></label>
+                  <input id="base-url" name="baseUrl" type="url" value="https://platform.adobe.io" required>
+                </div>
+
+                <div class="field">
+                  <label for="organization-id">Org ID <span aria-hidden="true">*</span></label>
+                  <input id="organization-id" name="organizationId" type="text" placeholder="Your IMS organization ID ending in @AdobeOrg" aria-describedby="organization-help" required>
+                  <p id="organization-help" class="field-help">Use your Adobe IMS organization ID, not your EW organization or GitHub name.</p>
+                </div>
+
+                <div class="field">
+                  <label for="sandbox-name">Sandbox Name <span aria-hidden="true">*</span></label>
+                  <input id="sandbox-name" name="sandboxName" type="text" value="prod" required>
+                </div>
+              </section>
+            </form>
+
+            <noscript>
+              <p class="preview-notice">JavaScript is required for Workspace context. This page does not create or save configurations.</p>
+            </noscript>
+          </div>
+        </section>
+
+        <details class="workspace-details">
+          <summary>Workspace host context</summary>
+          <div class="workspace-status" role="status" aria-live="polite">
+            <strong data-connection-status>Waiting for Workspace context</strong>
+            <p data-connection-message>Host context does not establish an AEP connection or verify application permissions.</p>
+          </div>
+          <dl class="context-list">
+            <div><dt>EW organization</dt><dd data-context="org">Not provided</dd></div>
+            <div><dt>Site / repository</dt><dd data-context="repo">Not provided</dd></div>
+            <div><dt>Context path</dt><dd data-context="path">Not provided</dd></div>
+            <div><dt>Code reference</dt><dd data-context="ref">Not provided</dd></div>
+          </dl>
+        </details>
+      </main>
     </div>
   </body>
 </html>
